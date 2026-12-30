@@ -1,0 +1,32 @@
+[package]
+name = "gdi-capture"
+version = "0.1.0"
+categories = ["development-tools::testing", "os::windows-apis"]
+edition = "2024"
+include = ["src/**", "tests/**", "README.md", "LICENSE"]
+keywords = ["windows", "gdi", "screenshot", "capture", "testing"]
+license = "MIT"
+publish = ["crates-io"]
+repository = "https://github.com/naviapps/gdi-capture"
+rust-version = "1.85"
+description = "Capture your own windows or desktop regions into a reusable pixel buffer for Windows UI tests"
+
+[package.metadata.docs.rs]
+default-target = "x86_64-pc-windows-msvc"
+targets = []
+
+[target.'cfg(windows)'.dependencies]
+# After raising the upper bound, run `cargo update` so that CI tests the new version.
+windows-sys = { version = ">=0.61.2, <0.102", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Storage_Xps",
+] }
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = ">=0.61.2, <0.102", features = [
+  "Win32_System_LibraryLoader",
+  "Win32_System_Threading",
+  "Win32_UI_HiDpi",
+  "Win32_UI_WindowsAndMessaging",
+] }
