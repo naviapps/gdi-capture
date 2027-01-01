@@ -84,8 +84,7 @@ focus and does not read what is on screen. To test desktop capture as well,
 unlock the screen, keep its top-left corner clear and run
 `cargo test -- --include-ignored`.
 
-Before opening a pull request, run `mise run check` with
-[mise](https://mise.jdx.dev/).
+Run `mise run check` with [mise](https://mise.jdx.dev/).
 
 ## License
 
